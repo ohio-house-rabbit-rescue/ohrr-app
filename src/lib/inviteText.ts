@@ -1,6 +1,8 @@
-// The words of a team invite. Email it, Text it, Share and Send again all use these, so every invite says the
-// same short thing and carries one link only: the join link with the code in it. Written for someone who reads
-// a few plain lines and no more. Identical in the app and the website.
+// The words of a team invite, and of the "first steps" email for people already on the team. Email it, Text it,
+// Share and Send again all use these, so every message says the same thing. The invite carries one link only: the
+// join link with the code in it. Written for someone who reads a few plain lines: what the app is, then numbered
+// first steps. Straight quotes on purpose: the email travels inside a mailto: link, and some mail apps cut long
+// ones short (keep each email under about 1,800 characters once encoded). Identical in the app and the website.
 
 /**
  * While Supabase's "Confirm email" switch is ON, a new person gets a second email after making their password,
@@ -31,21 +33,35 @@ function smallPrint(w: InviteWords): string {
   return w.accessUntil ? `${link} Your access runs until ${w.accessUntil}.` : link
 }
 
-/** The email: three or four numbered steps, plain text, nothing else to read. */
+/** What the app is, in two sentences. Both emails open with it. */
+const WHAT_IT_IS =
+  "What it is: one place for the work we share. The bunnies, donations and the Hop Shop, volunteer hours, events and BunFest. It runs in your phone's web browser or on a computer, it is free, and you only see the jobs you have been given."
+
+/** The last, optional step in both emails: an icon on the phone. Words from the guide's install card. */
+const HOME_SCREEN = `Optional: put the app on your phone's home screen. In the app, open Settings and find "Put OHRR on your phone."`
+
+const numbered = (steps: string[]) => steps.map((s, i) => `${i + 1}. ${s}`)
+const signOff = (from?: string | null) => `${from?.trim() ? `${from.trim()}\n` : ''}Ohio House Rabbit Rescue`
+
+/** The invite email: what the app is, then the first steps, plain text. */
 export function inviteEmailBody(w: InviteWords): string {
   const hi = firstName(w.name)
   const steps = [
     `Tap this link:\n${w.link}`,
     'Make a password. Use this email address.',
     ...(SECOND_EMAIL_STEP ? ['A second email will come. Tap the link in it.'] : []),
-    'Tap "Start the guide." It shows you around in short steps. Nothing you do in it can break anything.',
+    `Tap "Start the guide." Level 1, "Look around," takes about five minutes. Practice screens save nothing, so you can't break anything.`,
+    HOME_SCREEN,
   ]
   return [
     `Hi${hi ? ` ${hi}` : ''},`,
-    'You’re invited to the OHRR team app. It is where we keep the bunnies, the Hop Shop, volunteer hours and BunFest in one place.',
-    ...steps.map((s, i) => `${i + 1}. ${s}`),
+    `You're invited to the Ohio House Rabbit Rescue team app.`,
+    WHAT_IT_IS,
+    'FIRST STEPS (about 10 minutes)',
+    ...numbered(steps),
+    'After that, sign in any time at ohrr-app.pages.dev with the same email and password. The guide stays on your Staff home screen, under "Start here."',
     'Stuck? Just reply to this email.',
-    `${w.from?.trim() ? `${w.from.trim()}\n` : ''}Ohio House Rabbit Rescue`,
+    signOff(w.from),
     smallPrint(w),
   ].join('\n\n')
 }
@@ -94,4 +110,48 @@ export function inviteProblem(raw: string, signedInAs?: string | null): { text: 
 /** A mailto: link that opens the sender's own mail app with the invite written. */
 export function inviteMailto(email: string, w: InviteWords): string {
   return `mailto:${email}?subject=${encodeURIComponent(INVITE_SUBJECT)}&body=${encodeURIComponent(inviteEmailBody(w))}`
+}
+
+/* ---- First steps, for people already on the team (sent again from their card on the Team page) ---- */
+
+export const FIRST_STEPS_SUBJECT = 'Your first steps in the OHRR app'
+
+export interface FirstStepsWords {
+  /** The guide's address in the app (…/staff/guide). Signed out, it asks them to sign in, then opens the guide. */
+  link: string
+  /** Who it is for, if known. */
+  name?: string | null
+  /** Who is sending it, if known. */
+  from?: string | null
+}
+
+/** The first-steps email: no code and no password to make. They sign in and start the guide. */
+export function firstStepsEmailBody(w: FirstStepsWords): string {
+  const hi = firstName(w.name)
+  const steps = [
+    `Tap this link and sign in with this email address and your password:\n${w.link}\nForgot your password? Tap "Forgot password?" on the sign-in screen.`,
+    'The guide opens. Tap "Start Level 1," or "Keep going" if you started before. Your check marks are saved.',
+    'Have the OHRR icon on your phone already? Open it, go to Staff and tap "Start here." It is the same guide.',
+    HOME_SCREEN,
+  ]
+  return [
+    `Hi${hi ? ` ${hi}` : ''},`,
+    'Here is how to get started in the Ohio House Rabbit Rescue team app.',
+    WHAT_IT_IS,
+    'FIRST STEPS (about 10 minutes)',
+    ...numbered(steps),
+    'Stuck? Just reply to this email.',
+    signOff(w.from),
+  ].join('\n\n')
+}
+
+/** A text message or a share: one line and the link. */
+export function firstStepsShortText(w: FirstStepsWords): string {
+  const hi = firstName(w.name)
+  return `${hi ? `Hi ${hi}. ` : ''}Your first steps in the OHRR team app: tap this link, sign in with your email and password, and the guide shows you around: ${w.link}`
+}
+
+/** A mailto: link that opens the sender's own mail app with the first-steps email written. */
+export function firstStepsMailto(email: string, w: FirstStepsWords): string {
+  return `mailto:${email}?subject=${encodeURIComponent(FIRST_STEPS_SUBJECT)}&body=${encodeURIComponent(firstStepsEmailBody(w))}`
 }

@@ -13,7 +13,15 @@ import BringIn from '../components/BringIn'
 import { StatusNote } from '../features/scan/ScanUI'
 import { shareText } from '../features/share/share'
 import { APP_URL } from '../features/mybunny/ics'
-import { INVITE_SUBJECT, inviteMailto, inviteShortText, type InviteWords } from '../lib/inviteText'
+import {
+  FIRST_STEPS_SUBJECT,
+  INVITE_SUBJECT,
+  firstStepsEmailBody,
+  firstStepsMailto,
+  inviteMailto,
+  inviteShortText,
+  type InviteWords,
+} from '../lib/inviteText'
 import {
   PERMISSION_CATALOG,
   PRESETS,
@@ -50,6 +58,9 @@ function joinUrl(code: string): string {
   const base = APP_URL.replace(/\/my-bunny\/?$/, '')
   return code ? `${base}/staff/join?code=${encodeURIComponent(code)}` : `${base}/staff/join`
 }
+
+/** The "first steps" email's one link: the guide. Signed out, it asks them to sign in, then opens the guide. */
+const guideUrl = () => `${APP_URL.replace(/\/my-bunny\/?$/, '')}/staff/guide`
 
 /** Shown wherever inviting needs update 30 and it hasn't been run. */
 const NEEDS_UPDATE_53 = 'Removing a team member isn’t switched on yet — ask the developer to post database update 53.'
@@ -517,8 +528,9 @@ function InvitePanel({
           </CardActions>
 
           <p className="text-sm leading-relaxed text-slate-600">
-            The invite is a short message with one link. They tap it, make a password with this email address, and they’re
-            on the team with the access you chose. Single-use, works for 14 days.
+            The email says what the app is and lists their first steps, with one link. They tap it, make a password with
+            this email address, and they’re on the team with the access you chose. Single-use, works for 14 days.
+            Someone already on the team? Use “Email first steps” on their card.
           </p>
         </Card>
         </BringIn>
@@ -1131,6 +1143,7 @@ function MemberCard({
   onSetAccessUntil,
   onProfileSaved,
   onCertsChanged,
+  fromName,
 }: {
   orgId: string
   member: Member
@@ -1156,6 +1169,8 @@ function MemberCard({
   onSetAccessUntil: (member: Member, until: string | null) => Promise<string | null>
   onProfileSaved: () => Promise<void>
   onCertsChanged: () => Promise<void>
+  /** The sender's name, for the sign-off of the "first steps" email. */
+  fromName: string
 }) {
   // What the signed-in person holds: only those tasks can be shared (update 30).
   const { can } = useAuth()
@@ -1176,6 +1191,10 @@ function MemberCard({
   // Before update 28 admins and owners can't be put on hold from here, as before.
   const canHold = manage && !isSelf && (levelsMode || !fullAccess)
   const cantShare = !fullAccess && manage && PERMISSION_CATALOG.some((p) => !can(p.key))
+  // Send the "first steps" email again to someone already on the team (John, 2026-12-01). Not to yourself,
+  // and not to someone on hold or whose access has ended: they couldn't sign in.
+  const sendSteps = manage && !isSelf && !onHold
+  const steps = { link: guideUrl(), name: member.display_name || member.account_name, from: fromName }
 
   const handleCap = async (key: Capability, grant: boolean) => {
     setBusyKey(key)
@@ -1246,6 +1265,16 @@ function MemberCard({
 
       {(isSelf || manage || (levelsMode && manage && levelChoices.length > 0)) && !editingProfile && (
         <CardActions>
+          {sendSteps && member.email && (
+            <a href={firstStepsMailto(member.email, steps)} className={pill.outline}>
+              <Icon name="mail" size={16} /> Email first steps
+            </a>
+          )}
+          {sendSteps && (
+            <button type="button" onClick={() => void shareText(firstStepsEmailBody(steps), FIRST_STEPS_SUBJECT)} className={pill.outline}>
+              Share first steps
+            </button>
+          )}
           {(isSelf || manage) && (
             <button type="button" onClick={() => setEditingProfile(true)} className={pill.outline}>
               Edit details
@@ -1732,6 +1761,7 @@ export default function StaffTeam() {
           onSetLevel={setLevel}
           onSetAccessUntil={setAccessUntil}
           onCertsChanged={load}
+          fromName={me ? me.display_name || me.account_name || '' : ''}
         />
       </div>
     )
