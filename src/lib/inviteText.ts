@@ -36,12 +36,8 @@ function smallPrint(w: InviteWords): string {
 
 /** What the app is, in two sentences. Both emails open with it. */
 const WHAT_IT_IS =
-  'What it is: one place for the work we share. The bunnies, donations and the Hop Shop, volunteer hours, events and BunFest. It is free, and you only see the jobs you have been given.'
+  'What it is: one place for our shared work: bunnies, donations, the Hop Shop, volunteer hours, events and BunFest. You only see the jobs you have been given.'
 
-/**
- * The app is in a beta test until the board approves it (John, 2026-12-02). Both emails say so, right after
- * what it is, and so do the Welcome page and the printed guide. Take this out (or change it) the day OHRR goes live.
- */
 /**
  * The guide as PDF files, hosted on the website (public/docs). The emails link the welcome; the guide's pages link
  * both. Remade from /welcome/print whenever the guide or these emails change.
@@ -52,8 +48,15 @@ export const GUIDE_PDF = 'https://ohrr-website.pages.dev/docs/Hop-Into-the-App-G
 /** Both emails, near the end: the welcome guide for anyone who wants the whole picture (John, 2026-12-02). */
 const FEEL_FOR_IT = `Want to get a feel for it all? Read our welcome guide (PDF):\n${WELCOME_PDF}`
 
+/**
+ * The app is in a beta test until the board approves it (John, 2026-12-02). Both emails say so, right after
+ * what it is, and so do the Welcome page, the staff home screen and the printed guide. Written for someone who has
+ * never heard the word: what a beta is, that it is separate from OHRR's real website and today's services, and what
+ * to keep doing. "Separate", not "not connected": the app does read the bunny list from RescueGroups.org (read only).
+ * Take this out (or change it) the day OHRR goes live, and reprint the guide.
+ */
 export const BETA_NOTE =
-  'Please note: this is a beta test. It is not the live app for everyday use yet. We will go live when the board approves it.'
+  'Please note: this is a beta, which means a test version of what we plan to use. It is separate from our real website (ohiohouserabbitrescue.org) and the services the rescue uses today. Nothing you do here changes them. For real rescue work, keep doing things the way you do now. We will go live when the board approves it.'
 
 /**
  * The app and the website, for someone on a computer (John, 2026-12-02). Both emails end with it. The website's
@@ -62,8 +65,8 @@ export const BETA_NOTE =
 const PHONE_OR_COMPUTER = [
   'PHONE OR COMPUTER?',
   'Both work. Same email, same password, same guide (under "Start here").',
-  `- Phone: the app, at ohrr-app.pages.dev. For an icon on your home screen: Settings, then "Put OHRR on your phone."`,
-  '- Computer: the website, at ohrr-website.pages.dev/staff. The staff pages, made for a big screen.',
+  '- Phone: the app, at ohrr-app.pages.dev.',
+  '- Computer: the website, at ohrr-website.pages.dev/staff.',
 ].join('\n')
 
 const numbered = (steps: string[]) => steps.map((s, i) => `${i + 1}. ${s}`)
@@ -83,7 +86,7 @@ export function inviteEmailBody(w: InviteWords): string {
     `You're invited to the Ohio House Rabbit Rescue team app.`,
     WHAT_IT_IS,
     BETA_NOTE,
-    'FIRST STEPS (about 10 minutes, on a phone or a computer)',
+    'FIRST STEPS (about 10 minutes)',
     ...numbered(steps),
     PHONE_OR_COMPUTER,
     FEEL_FOR_IT,
@@ -157,7 +160,7 @@ export function firstStepsEmailBody(w: FirstStepsWords): string {
   const hi = firstName(w.name)
   const steps = [
     `Tap or click this link and sign in with this email address and your password:\n${w.link}\nForgot it? Tap "Forgot password?" there.`,
-    'The guide opens. Tap "Start Level 1," or "Keep going" if you started before. Your check marks are saved.',
+    'The guide opens. Tap "Start Level 1," or "Keep going" if you started before.',
     'Using the OHRR icon on your phone? Open it, go to Staff and tap "Start here."',
   ]
   return [
@@ -165,7 +168,7 @@ export function firstStepsEmailBody(w: FirstStepsWords): string {
     'Here is how to get started in the Ohio House Rabbit Rescue team app.',
     WHAT_IT_IS,
     BETA_NOTE,
-    'FIRST STEPS (about 10 minutes, on a phone or a computer)',
+    'FIRST STEPS (about 10 minutes)',
     ...numbered(steps),
     PHONE_OR_COMPUTER,
     FEEL_FOR_IT,
