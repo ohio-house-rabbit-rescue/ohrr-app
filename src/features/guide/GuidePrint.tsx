@@ -225,12 +225,17 @@ export default function GuidePrint() {
           </section>
 
           <section className="space-y-4 print:break-before-page">
-            <h2 className={H2}>The emails</h2>
-            <p className="text-base leading-relaxed text-slate-600">
-              Lost your email? Here are both team emails, word for word. Yours starts with your name and ends with the name of the person who sent it.
-            </p>
-            {EMAILS.map((e) => (
-              <div key={e.title} className="space-y-2 break-inside-avoid">
+            {EMAILS.map((e, i) => (
+              <div key={e.title} className={`space-y-2 break-inside-avoid ${i > 0 ? 'print:break-before-page' : ''}`}>
+                {/* The heading travels with the first email, so it never sits alone at the foot of a page. */}
+                {i === 0 && (
+                  <>
+                    <h2 className={H2}>The emails</h2>
+                    <p className="text-base leading-relaxed text-slate-600">
+                      Lost your email? Here are both team emails, word for word. Yours starts with your name and ends with the name of the person who sent it.
+                    </p>
+                  </>
+                )}
                 <h3 className="font-display text-xl font-black text-ink break-after-avoid">{e.title}</h3>
                 <p className="text-sm leading-relaxed text-slate-600">{e.when}</p>
                 <div className="rounded-2xl border-2 border-slate-300 px-4 py-3">
