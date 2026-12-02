@@ -39,6 +39,13 @@ const WHAT_IT_IS =
   'What it is: one place for the work we share. The bunnies, donations and the Hop Shop, volunteer hours, events and BunFest. It is free, and you only see the jobs you have been given.'
 
 /**
+ * The app is in a beta test until the board approves it (John, 2026-12-02). Both emails say so, right after
+ * what it is. Take this out (or change it) the day OHRR goes live.
+ */
+const BETA_NOTE =
+  'Please note: this is a beta test. It is not the live app for everyday use yet. We will go live when the board approves it.'
+
+/**
  * The app and the website, for someone on a computer (John, 2026-12-02). Both emails end with it. The website's
  * staff area has the same guide and the same sign-in; the home-screen words are the guide's install card.
  */
@@ -65,6 +72,7 @@ export function inviteEmailBody(w: InviteWords): string {
     `Hi${hi ? ` ${hi}` : ''},`,
     `You're invited to the Ohio House Rabbit Rescue team app.`,
     WHAT_IT_IS,
+    BETA_NOTE,
     'FIRST STEPS (about 10 minutes, on a phone or a computer)',
     ...numbered(steps),
     PHONE_OR_COMPUTER,
@@ -145,6 +153,7 @@ export function firstStepsEmailBody(w: FirstStepsWords): string {
     `Hi${hi ? ` ${hi}` : ''},`,
     'Here is how to get started in the Ohio House Rabbit Rescue team app.',
     WHAT_IT_IS,
+    BETA_NOTE,
     'FIRST STEPS (about 10 minutes, on a phone or a computer)',
     ...numbered(steps),
     PHONE_OR_COMPUTER,

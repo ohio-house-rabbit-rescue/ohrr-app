@@ -1,15 +1,33 @@
 // The printed handout: the Welcome, Getting started, the money parts, every level as a checklist, and the flow
 // charts, all made from the same content as the on-screen guide so the two never drift. Unlisted and not
 // indexed, outside the app's frame so a print or a PDF shows only the handout. `?part=welcome` prints just the
-// first pages. Identical in the app and the website.
+// first pages. The full guide ends with the two team emails, word for word (lib/inviteText.ts). Identical in the
+// app and the website.
 import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { GUIDE_ROUTES, WELCOME_PHOTO } from './guideEnv'
 import { FlowChart } from './FlowChart'
 import GuideQr from './GuideQr'
+import { FIRST_STEPS_SUBJECT, INVITE_SUBJECT, firstStepsEmailBody, inviteEmailBody } from '../../lib/inviteText'
 import { APP_ADDRESS, DEVICES_POINTS, DEVICES_TITLE, FLOWS, INSTALL_POINTS, INSTALL_TITLE, LEVELS, MONEY_POINTS, PROGRAM_NAME, PROMISES, START, STUCK_TEXT, WINS, fill, type GuideLevel, type GuideStep } from './walkthrough'
 
 const H2 = 'font-display text-2xl font-black text-ink break-after-avoid'
+
+/** The emails as sent, with no name, no sender and the person's own link left out (it is in their own email). */
+const EMAILS = [
+  {
+    title: 'The invitation',
+    when: 'Sent when someone joins the team. It has a link of their own that works once.',
+    subject: INVITE_SUBJECT,
+    body: inviteEmailBody({ link: '(your own invitation link is in the email you got)' }),
+  },
+  {
+    title: 'First steps',
+    when: 'Sent to someone already on the team, any time, from their card on the Team page.',
+    subject: FIRST_STEPS_SUBJECT,
+    body: firstStepsEmailBody({ link: `https://${APP_ADDRESS}/staff/guide` }),
+  },
+]
 
 function PrintStep({ n, step }: { n: number; step: GuideStep }) {
   const route = step.go ? GUIDE_ROUTES[step.go.route] : null
@@ -204,6 +222,23 @@ export default function GuidePrint() {
           <section className="space-y-2 break-inside-avoid">
             <h2 className={H2}>Stuck?</h2>
             <p className="text-base leading-relaxed text-slate-600">{STUCK_TEXT}</p>
+          </section>
+
+          <section className="space-y-4 print:break-before-page">
+            <h2 className={H2}>The emails</h2>
+            <p className="text-base leading-relaxed text-slate-600">
+              Lost your email? Here are both team emails, word for word. Yours starts with your name and ends with the name of the person who sent it.
+            </p>
+            {EMAILS.map((e) => (
+              <div key={e.title} className="space-y-2 break-inside-avoid">
+                <h3 className="font-display text-xl font-black text-ink break-after-avoid">{e.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-600">{e.when}</p>
+                <div className="rounded-2xl border-2 border-slate-300 px-4 py-3">
+                  <p className="text-sm font-bold text-ink">Subject: {e.subject}</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{e.body}</p>
+                </div>
+              </div>
+            ))}
           </section>
         </>
       )}
