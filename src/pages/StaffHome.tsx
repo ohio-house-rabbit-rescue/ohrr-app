@@ -16,6 +16,7 @@ import { EasterCampaignNotice } from '../features/share/EasterCampaignCard'
 import { isFullAccess, levelInfo, useMyLevel } from '../lib/staffLevels'
 import { useStaffTiles } from '../features/staff/staffTiles'
 import GuideCard from '../features/guide/GuideCard'
+import { BetaNotice } from '../features/guide/guideUi'
 
 const roleBadge: Record<string, { label: string; tone: 'blue' | 'orange' | 'slate' }> = {
   owner: { label: 'Owner', tone: 'blue' },
@@ -49,6 +50,9 @@ export default function StaffHome() {
         <h1 className="font-display text-[26px] font-black text-ink">Staff</h1>
         <Badge tone={badge.tone}>{badge.label}</Badge>
       </div>
+
+      {/* Until the board approves going live (John, 2026-12-02): the same words as the team emails. */}
+      <BetaNotice />
 
       {can('events.bunfest.manage') && <ExpiringNotice orgId={membership.orgId} />}
       {(can('volunteers.shifts.manage') || can('bookings.manage')) && <ApplicationsNotice orgId={membership.orgId} />}

@@ -4,9 +4,8 @@
 import { useEffect } from 'react'
 import { Card } from '../../components/ui'
 import { JOIN, PRINT_PATH, SIGN_IN, WELCOME_PHOTO } from './guideEnv'
-import { BETA_NOTE } from '../../lib/inviteText'
 import { GUIDE_PDF, MONEY_POINTS, PROGRAM_NAME, PROMISES, START, WELCOME_PDF, WINS } from './walkthrough'
-import { DevicesCard, GuidePage, InstallCard, ORANGE_BTN, OUTLINE_BTN } from './guideUi'
+import { BetaNotice, DevicesCard, GuidePage, InstallCard, ORANGE_BTN, OUTLINE_BTN } from './guideUi'
 
 function Go({ to, className, children }: { to: { href: string; external: boolean }; className: string; children: React.ReactNode }) {
   // A plain link works in both places, and the website's join page lives on the app.
@@ -42,7 +41,7 @@ export default function Welcome() {
       </div>
 
       {/* The same words as the team emails (lib/inviteText.ts). */}
-      <p className="rounded-2xl border-2 border-brand-orange/50 bg-brand-orange-50/60 px-4 py-3 text-base font-semibold leading-relaxed text-ink">{BETA_NOTE}</p>
+      <BetaNotice />
 
       <div className="flex flex-wrap gap-3">
         <Go to={JOIN} className={ORANGE_BTN}>

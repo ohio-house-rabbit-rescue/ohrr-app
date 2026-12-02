@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react'
 import { Card } from '../../components/ui'
 import { PAGE_CLASS, PUBLIC_PAGE_CLASS } from './guideEnv'
+import { BETA_NOTE, WELCOME_PDF } from '../../lib/inviteText'
 import { DEVICES_POINTS, DEVICES_TITLE, INSTALL_POINTS, INSTALL_TITLE } from './walkthrough'
 
 export const ORANGE_BTN =
@@ -28,6 +29,21 @@ export function ProgressBar({ done, total, label }: { done: number; total: numbe
 }
 
 /** "Optional: put OHRR on your phone’s home screen". On the Welcome page; in the guide it is Level 1's last step. */
+/**
+ * The beta-test note, the same words as the team emails, with the welcome guide as a PDF. On the Welcome page and
+ * the Staff home screen until the board approves going live.
+ */
+export function BetaNotice({ className = '' }: { className?: string }) {
+  return (
+    <div className={`rounded-2xl border-2 border-brand-orange/50 bg-brand-orange-50/60 px-4 py-3 ${className}`}>
+      <p className="text-base font-semibold leading-relaxed text-ink">{BETA_NOTE}</p>
+      <a href={WELCOME_PDF} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-base font-bold text-brand-blue underline underline-offset-2">
+        Get a feel for it all: the welcome guide (PDF)
+      </a>
+    </div>
+  )
+}
+
 /** The app (phone) and the website (computer): one account, one guide. Shown on the Welcome page. */
 export function DevicesCard() {
   return (

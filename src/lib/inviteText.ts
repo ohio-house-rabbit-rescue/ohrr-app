@@ -42,6 +42,16 @@ const WHAT_IT_IS =
  * The app is in a beta test until the board approves it (John, 2026-12-02). Both emails say so, right after
  * what it is, and so do the Welcome page and the printed guide. Take this out (or change it) the day OHRR goes live.
  */
+/**
+ * The guide as PDF files, hosted on the website (public/docs). The emails link the welcome; the guide's pages link
+ * both. Remade from /welcome/print whenever the guide or these emails change.
+ */
+export const WELCOME_PDF = 'https://ohrr-website.pages.dev/docs/Hop-Into-the-App-Welcome.pdf'
+export const GUIDE_PDF = 'https://ohrr-website.pages.dev/docs/Hop-Into-the-App-Guide.pdf'
+
+/** Both emails, near the end: the welcome guide for anyone who wants the whole picture (John, 2026-12-02). */
+const FEEL_FOR_IT = `Want to get a feel for it all? Read our welcome guide (PDF):\n${WELCOME_PDF}`
+
 export const BETA_NOTE =
   'Please note: this is a beta test. It is not the live app for everyday use yet. We will go live when the board approves it.'
 
@@ -52,7 +62,7 @@ export const BETA_NOTE =
 const PHONE_OR_COMPUTER = [
   'PHONE OR COMPUTER?',
   'Both work. Same email, same password, same guide (under "Start here").',
-  `- Phone: the app, at ohrr-app.pages.dev. To put its icon on your home screen, open Settings in the app and find "Put OHRR on your phone."`,
+  `- Phone: the app, at ohrr-app.pages.dev. For an icon on your home screen: Settings, then "Put OHRR on your phone."`,
   '- Computer: the website, at ohrr-website.pages.dev/staff. The staff pages, made for a big screen.',
 ].join('\n')
 
@@ -66,7 +76,7 @@ export function inviteEmailBody(w: InviteWords): string {
     `Tap or click this link:\n${w.link}`,
     'Make a password. Use this email address.',
     ...(SECOND_EMAIL_STEP ? ['A second email will come. Tap the link in it.'] : []),
-    `Tap "Start the guide." Level 1, "Look around," takes about five minutes. Practice screens save nothing, so you can't break anything.`,
+    `Tap "Start the guide." Level 1, "Look around," takes about five minutes. Practice screens save nothing.`,
   ]
   return [
     `Hi${hi ? ` ${hi}` : ''},`,
@@ -76,6 +86,7 @@ export function inviteEmailBody(w: InviteWords): string {
     'FIRST STEPS (about 10 minutes, on a phone or a computer)',
     ...numbered(steps),
     PHONE_OR_COMPUTER,
+    FEEL_FOR_IT,
     'Stuck? Just reply to this email.',
     signOff(w.from),
     smallPrint(w),
@@ -145,9 +156,9 @@ export interface FirstStepsWords {
 export function firstStepsEmailBody(w: FirstStepsWords): string {
   const hi = firstName(w.name)
   const steps = [
-    `Tap or click this link and sign in with this email address and your password:\n${w.link}\nForgot your password? Tap "Forgot password?" on the sign-in screen.`,
+    `Tap or click this link and sign in with this email address and your password:\n${w.link}\nForgot it? Tap "Forgot password?" there.`,
     'The guide opens. Tap "Start Level 1," or "Keep going" if you started before. Your check marks are saved.',
-    'Have the OHRR icon on your phone already? Open it, go to Staff and tap "Start here." It is the same guide.',
+    'Using the OHRR icon on your phone? Open it, go to Staff and tap "Start here."',
   ]
   return [
     `Hi${hi ? ` ${hi}` : ''},`,
@@ -157,6 +168,7 @@ export function firstStepsEmailBody(w: FirstStepsWords): string {
     'FIRST STEPS (about 10 minutes, on a phone or a computer)',
     ...numbered(steps),
     PHONE_OR_COMPUTER,
+    FEEL_FOR_IT,
     'Stuck? Just reply to this email.',
     signOff(w.from),
   ].join('\n\n')

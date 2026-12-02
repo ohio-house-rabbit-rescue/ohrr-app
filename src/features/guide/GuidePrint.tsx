@@ -242,7 +242,7 @@ export default function GuidePrint() {
                 <p className="text-sm leading-relaxed text-slate-600">{e.when}</p>
                 <div className="rounded-2xl border-2 border-slate-300 px-4 py-3">
                   <p className="text-sm font-bold text-ink">Subject: {e.subject}</p>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{e.body}</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-snug text-slate-700">{e.body}</p>
                 </div>
               </div>
             ))}
