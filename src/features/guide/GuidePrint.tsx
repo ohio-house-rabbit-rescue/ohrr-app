@@ -7,7 +7,7 @@ import { useSearchParams } from 'react-router-dom'
 import { GUIDE_ROUTES, WELCOME_PHOTO } from './guideEnv'
 import { FlowChart } from './FlowChart'
 import GuideQr from './GuideQr'
-import { APP_ADDRESS, FLOWS, INSTALL_POINTS, INSTALL_TITLE, LEVELS, MONEY_POINTS, PROGRAM_NAME, PROMISES, START, STUCK_TEXT, WINS, fill, type GuideLevel, type GuideStep } from './walkthrough'
+import { APP_ADDRESS, DEVICES_POINTS, DEVICES_TITLE, FLOWS, INSTALL_POINTS, INSTALL_TITLE, LEVELS, MONEY_POINTS, PROGRAM_NAME, PROMISES, START, STUCK_TEXT, WINS, fill, type GuideLevel, type GuideStep } from './walkthrough'
 
 const H2 = 'font-display text-2xl font-black text-ink break-after-avoid'
 
@@ -96,11 +96,20 @@ export default function GuidePrint() {
       <section className="space-y-2 break-inside-avoid rounded-2xl border-2 border-slate-300 px-4 py-3">
         <h2 className={H2}>How to use this paper</h2>
         <ul className="list-disc space-y-1 pl-6 text-base leading-relaxed text-slate-700">
-          <li>This paper is the same as the guide inside the app. Follow along in the app on your phone: each step there has a button that takes you to the right page, and the practice screens only exist there.</li>
-          <li>To find the guide, open the app, sign in, and on the Staff home screen tap Start here.</li>
+          <li>This paper is the same as the guide on the screen. Follow along there, on your phone (the app) or a computer (the website): each step has a button that takes you to the right page, and the practice screens only exist there.</li>
+          <li>To find the guide, open the app or the website, sign in, and on the Staff home screen tap Start here.</li>
           <li>Use the boxes on this paper to keep your place. The app also remembers which steps you checked.</li>
           <li>If a step says to look, only look: it changes nothing. A step that asks you to type or tap something says so, and says what you should see.</li>
           <li>If a step says to ask a team lead, ask the person who invited you, or anyone on the OHRR team who has used the app longer.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-2 break-inside-avoid rounded-2xl border-2 border-slate-300 px-4 py-3">
+        <h2 className={H2}>{DEVICES_TITLE}</h2>
+        <ul className="list-disc space-y-1 pl-6 text-base leading-relaxed text-slate-700">
+          {DEVICES_POINTS.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
         </ul>
       </section>
 

@@ -501,11 +501,24 @@ export const PROMISES = [
   { title: 'Stuck is fine', text: 'Skip any step and come back to it later. Nobody is checking your progress. If a step confuses you, the person who invited you, or any team lead, can look at it with you.' },
 ]
 
+/** The same first steps as the invite email (lib/inviteText.ts). */
 export const START = [
-  'Tap the link in your invitation. It came by email or text.',
+  'Tap or click the link in your invitation. It came by email or text.',
   'Make a password. Use the email address the invitation came to.',
   ...(SECOND_EMAIL_STEP ? ['A second email will come. Tap the link in it.'] : []),
-  'Tap “Start the guide.”',
+  'Tap “Start the guide.” Level 1, “Look around,” takes about five minutes.',
+]
+
+/** Where the staff side of the website lives (a computer's big screen). */
+export const WEBSITE_STAFF_ADDRESS = 'ohrr-website.pages.dev/staff'
+
+/** The app and the website, as the invite and first-steps emails say it (John, 2026-12-02). */
+export const DEVICES_TITLE = 'Phone or computer?'
+export const DEVICES_POINTS = [
+  'Both work. The same email, the same password and the same guide, under Start here on the Staff home screen.',
+  `On a phone: the app, at ${APP_ADDRESS}. You can put its icon on your home screen (see below).`,
+  `On a computer: the website, at ${WEBSITE_STAFF_ADDRESS}. The staff pages, made for a big screen.`,
+  'Your check marks are saved to your account, so you can start on one and carry on with the other.',
 ]
 
 /** The "Stuck?" note, on every level and on the printed handout. */
