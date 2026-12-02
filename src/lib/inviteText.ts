@@ -1,8 +1,9 @@
 // The words of a team invite, and of the "first steps" email for people already on the team. Email it, Text it,
 // Share and Send again all use these, so every message says the same thing. The invite carries one link only: the
 // join link with the code in it. Written for someone who reads a few plain lines: what the app is, then numbered
-// first steps. Straight quotes on purpose: the email travels inside a mailto: link, and some mail apps cut long
-// ones short (keep each email under about 1,800 characters once encoded). Identical in the app and the website.
+// first steps, then the app (phone) and the website (computer). Straight quotes on purpose: the email travels
+// inside a mailto: link, and some mail apps cut long ones short (keep each email under about 2,000 characters once
+// encoded). Identical in the app and the website.
 
 /**
  * While Supabase's "Confirm email" switch is ON, a new person gets a second email after making their password,
@@ -35,10 +36,18 @@ function smallPrint(w: InviteWords): string {
 
 /** What the app is, in two sentences. Both emails open with it. */
 const WHAT_IT_IS =
-  "What it is: one place for the work we share. The bunnies, donations and the Hop Shop, volunteer hours, events and BunFest. It runs in your phone's web browser or on a computer, it is free, and you only see the jobs you have been given."
+  'What it is: one place for the work we share. The bunnies, donations and the Hop Shop, volunteer hours, events and BunFest. It is free, and you only see the jobs you have been given.'
 
-/** The last, optional step in both emails: an icon on the phone. Words from the guide's install card. */
-const HOME_SCREEN = `Optional: put the app on your phone's home screen. In the app, open Settings and find "Put OHRR on your phone."`
+/**
+ * The app and the website, for someone on a computer (John, 2026-12-02). Both emails end with it. The website's
+ * staff area has the same guide and the same sign-in; the home-screen words are the guide's install card.
+ */
+const PHONE_OR_COMPUTER = [
+  'PHONE OR COMPUTER?',
+  'Both work. Same email, same password, same guide (under "Start here").',
+  `- Phone: the app, at ohrr-app.pages.dev. To put its icon on your home screen, open Settings in the app and find "Put OHRR on your phone."`,
+  '- Computer: the website, at ohrr-website.pages.dev/staff. The staff pages, made for a big screen.',
+].join('\n')
 
 const numbered = (steps: string[]) => steps.map((s, i) => `${i + 1}. ${s}`)
 const signOff = (from?: string | null) => `${from?.trim() ? `${from.trim()}\n` : ''}Ohio House Rabbit Rescue`
@@ -47,19 +56,18 @@ const signOff = (from?: string | null) => `${from?.trim() ? `${from.trim()}\n` :
 export function inviteEmailBody(w: InviteWords): string {
   const hi = firstName(w.name)
   const steps = [
-    `Tap this link:\n${w.link}`,
+    `Tap or click this link:\n${w.link}`,
     'Make a password. Use this email address.',
     ...(SECOND_EMAIL_STEP ? ['A second email will come. Tap the link in it.'] : []),
     `Tap "Start the guide." Level 1, "Look around," takes about five minutes. Practice screens save nothing, so you can't break anything.`,
-    HOME_SCREEN,
   ]
   return [
     `Hi${hi ? ` ${hi}` : ''},`,
     `You're invited to the Ohio House Rabbit Rescue team app.`,
     WHAT_IT_IS,
-    'FIRST STEPS (about 10 minutes)',
+    'FIRST STEPS (about 10 minutes, on a phone or a computer)',
     ...numbered(steps),
-    'After that, sign in any time at ohrr-app.pages.dev with the same email and password. The guide stays on your Staff home screen, under "Start here."',
+    PHONE_OR_COMPUTER,
     'Stuck? Just reply to this email.',
     signOff(w.from),
     smallPrint(w),
@@ -129,17 +137,17 @@ export interface FirstStepsWords {
 export function firstStepsEmailBody(w: FirstStepsWords): string {
   const hi = firstName(w.name)
   const steps = [
-    `Tap this link and sign in with this email address and your password:\n${w.link}\nForgot your password? Tap "Forgot password?" on the sign-in screen.`,
+    `Tap or click this link and sign in with this email address and your password:\n${w.link}\nForgot your password? Tap "Forgot password?" on the sign-in screen.`,
     'The guide opens. Tap "Start Level 1," or "Keep going" if you started before. Your check marks are saved.',
     'Have the OHRR icon on your phone already? Open it, go to Staff and tap "Start here." It is the same guide.',
-    HOME_SCREEN,
   ]
   return [
     `Hi${hi ? ` ${hi}` : ''},`,
     'Here is how to get started in the Ohio House Rabbit Rescue team app.',
     WHAT_IT_IS,
-    'FIRST STEPS (about 10 minutes)',
+    'FIRST STEPS (about 10 minutes, on a phone or a computer)',
     ...numbered(steps),
+    PHONE_OR_COMPUTER,
     'Stuck? Just reply to this email.',
     signOff(w.from),
   ].join('\n\n')
