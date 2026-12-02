@@ -7,7 +7,7 @@ import { StaffTitle } from '../../components/StaffTitle'
 import { FLOWS_PATH, GUIDE_ROUTES, JOIN, LEVEL_PATH, MONEY_PATH, NEXT_PATH, PRINT_PATH } from './guideEnv'
 import { useIsCounterOnly, useOpenablePaths } from './guideTiles'
 import { useGuideAccess, useGuideProgress } from './useGuide'
-import { LEVELS, PROGRAM_NAME, guideSummary, levelStatus, type RouteKey } from './walkthrough'
+import { GUIDE_PDF, LEVELS, PROGRAM_NAME, guideSummary, levelStatus, type RouteKey } from './walkthrough'
 import { BLUE_BTN, GuidePage, OUTLINE_BTN, ProgressBar } from './guideUi'
 
 export const matchOf = (route: RouteKey) => GUIDE_ROUTES[route].match
@@ -190,6 +190,9 @@ function TrailBody() {
           </Link>
           <a href={PRINT_PATH} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-base font-bold text-brand-blue underline underline-offset-2">
             Print the whole guide
+          </a>
+          <a href={GUIDE_PDF} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-base font-bold text-brand-blue underline underline-offset-2">
+            Read or save the whole guide as a PDF
           </a>
         </div>
       </Card>

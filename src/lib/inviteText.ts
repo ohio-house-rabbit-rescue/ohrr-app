@@ -40,9 +40,9 @@ const WHAT_IT_IS =
 
 /**
  * The app is in a beta test until the board approves it (John, 2026-12-02). Both emails say so, right after
- * what it is. Take this out (or change it) the day OHRR goes live.
+ * what it is, and so do the Welcome page and the printed guide. Take this out (or change it) the day OHRR goes live.
  */
-const BETA_NOTE =
+export const BETA_NOTE =
   'Please note: this is a beta test. It is not the live app for everyday use yet. We will go live when the board approves it.'
 
 /**

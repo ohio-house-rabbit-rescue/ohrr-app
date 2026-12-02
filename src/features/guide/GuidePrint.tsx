@@ -8,7 +8,7 @@ import { useSearchParams } from 'react-router-dom'
 import { GUIDE_ROUTES, WELCOME_PHOTO } from './guideEnv'
 import { FlowChart } from './FlowChart'
 import GuideQr from './GuideQr'
-import { FIRST_STEPS_SUBJECT, INVITE_SUBJECT, firstStepsEmailBody, inviteEmailBody } from '../../lib/inviteText'
+import { BETA_NOTE, FIRST_STEPS_SUBJECT, INVITE_SUBJECT, firstStepsEmailBody, inviteEmailBody } from '../../lib/inviteText'
 import { APP_ADDRESS, DEVICES_POINTS, DEVICES_TITLE, FLOWS, INSTALL_POINTS, INSTALL_TITLE, LEVELS, MONEY_POINTS, PROGRAM_NAME, PROMISES, START, STUCK_TEXT, WINS, fill, type GuideLevel, type GuideStep } from './walkthrough'
 
 const H2 = 'font-display text-2xl font-black text-ink break-after-avoid'
@@ -110,6 +110,8 @@ export default function GuidePrint() {
           A friendly, step-by-step walk through the OHRR staff app. Short levels, five to fifteen minutes each, at your own pace, and you can start the moment you’re on the team.
         </p>
       </div>
+
+      <p className="break-inside-avoid rounded-2xl border-2 border-slate-400 px-4 py-3 text-base font-bold leading-relaxed text-ink">{BETA_NOTE}</p>
 
       <section className="space-y-2 break-inside-avoid rounded-2xl border-2 border-slate-300 px-4 py-3">
         <h2 className={H2}>How to use this paper</h2>

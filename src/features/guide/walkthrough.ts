@@ -509,6 +509,13 @@ export const START = [
   'Tap “Start the guide.” Level 1, “Look around,” takes about five minutes.',
 ]
 
+/**
+ * The guide as PDF files to read or save, hosted on the website (public/docs) so the phone app's updates stay
+ * small. Remade from the print page whenever the guide or the emails change (both repos link here).
+ */
+export const GUIDE_PDF = 'https://ohrr-website.pages.dev/docs/Hop-Into-the-App-Guide.pdf'
+export const WELCOME_PDF = 'https://ohrr-website.pages.dev/docs/Hop-Into-the-App-Welcome.pdf'
+
 /** Where the staff side of the website lives (a computer's big screen). */
 export const WEBSITE_STAFF_ADDRESS = 'ohrr-website.pages.dev/staff'
 

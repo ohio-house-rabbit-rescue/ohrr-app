@@ -4,7 +4,8 @@
 import { useEffect } from 'react'
 import { Card } from '../../components/ui'
 import { JOIN, PRINT_PATH, SIGN_IN, WELCOME_PHOTO } from './guideEnv'
-import { MONEY_POINTS, PROGRAM_NAME, PROMISES, START, WINS } from './walkthrough'
+import { BETA_NOTE } from '../../lib/inviteText'
+import { GUIDE_PDF, MONEY_POINTS, PROGRAM_NAME, PROMISES, START, WELCOME_PDF, WINS } from './walkthrough'
 import { DevicesCard, GuidePage, InstallCard, ORANGE_BTN, OUTLINE_BTN } from './guideUi'
 
 function Go({ to, className, children }: { to: { href: string; external: boolean }; className: string; children: React.ReactNode }) {
@@ -39,6 +40,9 @@ export default function Welcome() {
           A friendly, step-by-step walk through the OHRR staff app. Short levels, five to fifteen minutes each, at your own pace, and you can start the moment you’re on the team.
         </p>
       </div>
+
+      {/* The same words as the team emails (lib/inviteText.ts). */}
+      <p className="rounded-2xl border-2 border-brand-orange/50 bg-brand-orange-50/60 px-4 py-3 text-base font-semibold leading-relaxed text-ink">{BETA_NOTE}</p>
 
       <div className="flex flex-wrap gap-3">
         <Go to={JOIN} className={ORANGE_BTN}>
@@ -111,17 +115,29 @@ export default function Welcome() {
         </Go>
       </Card>
 
-      <p className="px-1 text-center text-sm text-slate-500">
-        Prefer paper?{' '}
-        <a href={`${PRINT_PATH}?part=welcome`} className="font-bold text-brand-blue underline underline-offset-2">
-          Print this welcome
-        </a>{' '}
-        or{' '}
-        <a href={PRINT_PATH} className="font-bold text-brand-blue underline underline-offset-2">
-          the whole guide
-        </a>
-        .
-      </p>
+      <Card className="space-y-2">
+        <h2 className="font-display text-xl font-black text-ink">Prefer to read it on paper or as a file?</h2>
+        <p className="text-base leading-relaxed text-slate-600">The guide as a PDF, to read on any screen, save or print:</p>
+        <div className="flex flex-col gap-1">
+          <a href={WELCOME_PDF} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-base font-bold text-brand-blue underline underline-offset-2">
+            This welcome (PDF)
+          </a>
+          <a href={GUIDE_PDF} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-base font-bold text-brand-blue underline underline-offset-2">
+            The whole guide, with the team emails (PDF)
+          </a>
+        </div>
+        <p className="text-sm leading-relaxed text-slate-500">
+          Or print straight from the page:{' '}
+          <a href={`${PRINT_PATH}?part=welcome`} className="font-bold text-brand-blue underline underline-offset-2">
+            this welcome
+          </a>{' '}
+          or{' '}
+          <a href={PRINT_PATH} className="font-bold text-brand-blue underline underline-offset-2">
+            the whole guide
+          </a>
+          .
+        </p>
+      </Card>
     </GuidePage>
   )
 }
