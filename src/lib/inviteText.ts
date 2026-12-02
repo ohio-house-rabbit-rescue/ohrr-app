@@ -36,7 +36,7 @@ function smallPrint(w: InviteWords): string {
 
 /** What the app is, in two sentences. Both emails open with it. */
 const WHAT_IT_IS =
-  'What it is: one place for our shared work: bunnies, donations, the Hop Shop, volunteer hours, events and BunFest. You only see the jobs you have been given.'
+  'What it is: one place for bunnies, donations, the Hop Shop, volunteer hours, events and BunFest. You only see the jobs you have been given.'
 
 /**
  * The guide as PDF files, hosted on the website (public/docs). The emails link the welcome; the guide's pages link
@@ -64,8 +64,8 @@ export const BETA_NOTE =
  */
 const PHONE_OR_COMPUTER = [
   'PHONE OR COMPUTER?',
-  'Both work. Same email, same password, same guide (under "Start here").',
-  '- Phone: the app, at ohrr-app.pages.dev.',
+  'Both work: same sign-in, same guide.',
+  `- Phone: the app, at ohrr-app.pages.dev. For a home-screen icon: Settings, then "Put OHRR on your phone."`,
   '- Computer: the website, at ohrr-website.pages.dev/staff.',
 ].join('\n')
 
@@ -90,7 +90,7 @@ export function inviteEmailBody(w: InviteWords): string {
     ...numbered(steps),
     PHONE_OR_COMPUTER,
     FEEL_FOR_IT,
-    'Stuck? Just reply to this email.',
+    'Stuck? Reply to this email.',
     signOff(w.from),
     smallPrint(w),
   ].join('\n\n')
@@ -172,7 +172,7 @@ export function firstStepsEmailBody(w: FirstStepsWords): string {
     ...numbered(steps),
     PHONE_OR_COMPUTER,
     FEEL_FOR_IT,
-    'Stuck? Just reply to this email.',
+    'Stuck? Reply to this email.',
     signOff(w.from),
   ].join('\n\n')
 }
